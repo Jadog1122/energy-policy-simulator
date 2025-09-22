@@ -1,0 +1,407 @@
+/* Energy Policy Simulator - Apple Style */
+
+:root {
+    --primary-color: #007AFF;
+    --success-color: #34C759;
+    --warning-color: #FF9500;
+    --danger-color: #FF3B30;
+    --info-color: #5AC8FA;
+    --light-color: #F2F2F7;
+    --dark-color: #1C1C1E;
+    --text-primary: #000000;
+    --text-secondary: #8E8E93;
+    --background-primary: #FFFFFF;
+    --background-secondary: #F2F2F7;
+    --border-color: #C6C6C8;
+    --shadow-light: rgba(0, 0, 0, 0.04);
+    --shadow-medium: rgba(0, 0, 0, 0.08);
+    --shadow-heavy: rgba(0, 0, 0, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+    line-height: 1.47;
+    font-size: 17px;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.card {
+    border: none;
+    border-radius: 16px;
+    background-color: var(--background-primary);
+    box-shadow: 0 1px 3px var(--shadow-light);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--shadow-medium);
+}
+
+.card-header {
+    background-color: var(--background-primary);
+    border-bottom: 0.5px solid var(--border-color);
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--text-primary);
+    padding: 20px 24px 16px;
+}
+
+.form-range {
+    height: 4px;
+    background: var(--border-color);
+    border-radius: 2px;
+    border: none;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.form-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    border: none;
+    box-shadow: 0 2px 8px var(--shadow-medium);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.form-range::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px var(--shadow-heavy);
+}
+
+.form-range::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    border: none;
+    box-shadow: 0 2px 8px var(--shadow-medium);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 17px;
+    padding: 12px 24px;
+    border: none;
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+    transform: scale(0.98);
+    box-shadow: 0 4px 12px var(--shadow-medium);
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #0056CC;
+    color: white;
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #2FB84D;
+    color: white;
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+.btn-warning:hover {
+    background-color: #E6850E;
+    color: white;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #E6342A;
+    color: white;
+}
+
+.btn-outline-success {
+    background-color: transparent;
+    border: 2px solid var(--success-color);
+    color: var(--success-color);
+}
+
+.btn-outline-success:hover {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-outline-warning {
+    background-color: transparent;
+    border: 2px solid var(--warning-color);
+    color: var(--warning-color);
+}
+
+.btn-outline-warning:hover {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+.btn-outline-danger {
+    background-color: transparent;
+    border: 2px solid var(--danger-color);
+    color: var(--danger-color);
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+/* Impact Cards */
+.card.border-success {
+    border-left: 4px solid var(--success-color) !important;
+}
+
+.card.border-info {
+    border-left: 4px solid var(--info-color) !important;
+}
+
+.card.border-warning {
+    border-left: 4px solid var(--warning-color) !important;
+}
+
+.card.border-primary {
+    border-left: 4px solid var(--primary-color) !important;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+/* Chart containers */
+canvas {
+    max-height: 300px;
+}
+
+/* Loading animation */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+    color: var(--primary-color);
+}
+
+/* Range slider labels */
+.form-label {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+/* Value displays */
+.fw-bold {
+    color: var(--primary-color);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Form elements */
+.form-select {
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    padding: 12px 16px;
+    font-size: 17px;
+    background-color: var(--background-primary);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+    outline: none;
+}
+
+/* Header styling */
+header {
+    background-color: var(--background-primary) !important;
+    border-bottom: 0.5px solid var(--border-color);
+    box-shadow: 0 1px 3px var(--shadow-light);
+}
+
+header h1 {
+    color: var(--text-primary) !important;
+    font-weight: 700;
+    font-size: 28px;
+}
+
+header p {
+    color: var(--text-secondary) !important;
+    font-size: 17px;
+}
+
+/* Welcome message styling */
+#welcomeMessage {
+    background-color: var(--background-primary);
+    border-radius: 16px;
+    margin: 2rem 0;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 1px 3px var(--shadow-light);
+}
+
+#welcomeMessage h4 {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+#welcomeMessage p {
+    color: var(--text-secondary);
+    font-size: 17px;
+    margin-bottom: 32px;
+}
+
+/* Container styling */
+.container-fluid {
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        padding: 16px;
+    }
+    
+    .card {
+        margin-bottom: 16px;
+    }
+    
+    .btn {
+        margin-bottom: 8px;
+    }
+    
+    #welcomeMessage {
+        padding: 24px;
+    }
+    
+    #welcomeMessage .row .col-md-4 {
+        margin-bottom: 24px;
+    }
+    
+    header h1 {
+        font-size: 24px;
+    }
+    
+    .card-header {
+        padding: 16px 20px 12px;
+        font-size: 16px;
+    }
+    
+    .card-body {
+        padding: 20px;
+    }
+}
+
+/* Animation for results */
+#resultsContainer {
+    animation: fadeInUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background-secondary);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Additional Apple-style refinements */
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.bg-light {
+    background-color: var(--background-secondary) !important;
+}
+
+.border {
+    border-color: var(--border-color) !important;
+}
+
+/* Icon styling */
+.fa, .fas {
+    color: var(--text-secondary);
+}
+
+/* List styling */
+.list-unstyled li {
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--border-color);
+}
+
+.list-unstyled li:last-child {
+    border-bottom: none;
+}
